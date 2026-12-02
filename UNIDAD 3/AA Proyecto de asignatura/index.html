@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Laboratorio de Ingeniería de Software — EVI 3D</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <canvas id="scene"></canvas>
+
+    <!-- Indicador central al apuntar o acercarse a un objeto interactivo -->
+    <div id="reticle" aria-hidden="true"></div>
+    <div id="interact-prompt" class="hidden">Clic para inspeccionar</div>
+
+    <div id="hud">
+      <!-- Barra superior: modos y utilidades -->
+      <header class="top-bar">
+        <div class="mode-group">
+          <button id="btn-free" class="pill-btn active" type="button">
+            <span>🧭</span> Exploración Libre
+          </button>
+          <button id="btn-tour" class="pill-btn" type="button">
+            <span>▶</span> Recorrido Guiado
+          </button>
+
+          <!-- Controles de recorrido guiado (visibles al activar el recorrido) -->
+          <div id="tour-controls" class="tour-controls hidden">
+            <button id="btn-tour-pause" class="icon-btn" type="button" title="Pausar / Continuar">
+              ⏸ Pausar
+            </button>
+            <button id="btn-tour-exit" class="icon-btn danger" type="button" title="Salir del recorrido">
+              ✕ Salir
+            </button>
+          </div>
+        </div>
+
+        <div class="station-badge">
+          <span class="dot"></span>
+          <span id="current-station-label">Zona Central · Bienvenida</span>
+        </div>
+
+        <div class="utility-group">
+          <button id="btn-info" class="icon-btn" type="button" title="Ficha Técnica Institucional">
+            ℹ Ficha Técnica
+          </button>
+          <button id="btn-sound" class="icon-btn" type="button" title="Activar / Silenciar sonido">
+            🔇 Sonido
+          </button>
+          <button id="btn-fullscreen" class="icon-btn" type="button" title="Pantalla completa">
+            ⛶
+          </button>
+        </div>
+      </header>
+
+      <!-- Tarjeta informativa dinámica al hacer clic o al avanzar en el recorrido -->
+      <aside id="info-card" class="glass-panel hidden" role="dialog" aria-live="polite">
+        <button id="close-card" class="close-btn" type="button" aria-label="Cerrar tarjeta">×</button>
+        <span id="card-tag" class="card-tag">ESTACIÓN</span>
+        <h2 id="card-title"></h2>
+        <p id="card-subtitle" class="card-subtitle"></p>
+        <p id="card-body" class="card-body"></p>
+        <ul id="card-highlights" class="card-list"></ul>
+      </aside>
+
+      <!-- Ficha técnica institucional (se abre con el botón ℹ Ficha Técnica o al clic en el tótem) -->
+      <aside id="institutional-card" class="glass-panel hidden" role="dialog" aria-label="Ficha Técnica Institucional">
+        <button id="close-inst" class="close-btn" type="button" aria-label="Cerrar ficha">×</button>
+        <span class="card-tag">IDENTIDAD INSTITUCIONAL</span>
+        <h2>Ficha Técnica del Proyecto</h2>
+        <div class="logo-slots">
+          <div class="logo-slot" id="slot-tecnm">
+            <img id="logo-img-1" alt="Logo 1" class="hidden" />
+            <span id="placeholder-1">Espacio Logo TecNM</span>
+          </div>
+          <div class="logo-slot" id="slot-itfcp">
+            <img id="logo-img-2" alt="Logo 2" class="hidden" />
+            <span id="placeholder-2">Espacio Logo IT Felipe Carrillo Puerto</span>
+          </div>
+        </div>
+        <dl class="meta-list">
+          <div><dt>Nombre:</dt><dd>Katie Elisabeth Córdova</dd></div>
+          <div><dt>Carrera:</dt><dd>Ingeniería en Sistemas Computacionales</dd></div>
+          <div><dt>Asignatura:</dt><dd>Entorno Virtual Interactivo 3D</dd></div>
+          <div><dt>Semestre:</dt><dd>3.º</dd></div>
+          <div><dt>Grupo:</dt><dd>A</dd></div>
+          <div><dt>Docente:</dt><dd>Paloma Gongora Sabido</dd></div>
+        </dl>
+      </aside>
+
+      <!-- Esquina inferior izquierda: leyenda de controles -->
+      <div class="glass-panel controls-panel">
+        <div class="panel-header">💡 Controles</div>
+        <div class="control-row"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><span>Moverse</span></div>
+        <div class="control-row"><span class="mouse-icon">🖱</span><span>Arrastrar / Mirar</span></div>
+        <div class="control-row"><span class="mouse-icon">👆</span><span>Clic en objetos</span></div>
+      </div>
+
+      <!-- Esquina inferior derecha: minimapa del laboratorio -->
+      <div class="glass-panel minimap-panel">
+        <div class="panel-header">🗺 Ubicación</div>
+        <canvas id="minimap" width="130" height="110"></canvas>
+      </div>
+    </div>
+
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>
